@@ -51,6 +51,8 @@ html, body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Contain any decorative overflow without breaking position: sticky */
+  overflow-x: clip;
 }
 
 img { max-width: 100%; display: block; }
@@ -218,9 +220,10 @@ p { margin: 0; text-wrap: pretty; }
   position: fixed;
   left: 16px;
   right: 16px;
-  bottom: 16px;
+  /* Clear the iOS home indicator on notched devices */
+  bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
   z-index: 60;
-  transform: translateY(120%);
+  transform: translateY(160%);
   transition: transform 0.3s ease;
   pointer-events: none;
 }
@@ -699,6 +702,53 @@ p { margin: 0; text-wrap: pretty; }
 }
 .hero h1 .accent { color: var(--secondary); font-style: italic; font-weight: 700; }
 
+/* Hero visual — mobile-first single phone, tablet/desktop dual collage.
+   Inline width on PhoneFrame is overridden per breakpoint so the artwork
+   never overflows narrow Android viewports. */
+.hero-visual-stack {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 0 12px;
+}
+.hv-phone { flex: 0 0 auto; }
+.hv-back { transform: rotate(-2.5deg); }
+.hv-back .phone {
+  width: min(280px, calc(100vw - 56px)) !important;
+}
+.hv-front { display: none; }
+
+@media (min-width: 768px) {
+  .hero-visual-stack {
+    min-height: 540px;
+    padding: 24px 0;
+  }
+  .hv-back {
+    position: absolute;
+    left: 0;
+    top: 20px;
+    transform: rotate(-5deg);
+    z-index: 1;
+  }
+  .hv-back .phone { width: 300px !important; }
+  .hv-front {
+    display: block;
+    position: relative;
+    z-index: 2;
+    margin-left: 46%;
+    margin-top: 140px;
+    transform: rotate(4deg);
+  }
+  .hv-front .phone { width: 230px !important; }
+}
+
+@media (min-width: 1024px) {
+  .hero-visual-stack { min-height: 620px; }
+  .hv-back .phone { width: 320px !important; }
+  .hv-front .phone { width: 240px !important; }
+}
+
 /* CTA Final */
 .cta-final {
   background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 130%);
@@ -746,8 +796,10 @@ p { margin: 0; text-wrap: pretty; }
 }
 .benefit-01-chats .b01-client { transform: rotate(-3deg); }
 .benefit-01-chats .b01-owner  { transform: rotate(3deg); margin-top: 28px; }
-@media (max-width: 520px) {
-  .benefit-01-chats { gap: 12px; }
+/* Below 600px the two 232px phones wrap; remove the rotation + stagger so the
+   wrapped layout reads clean instead of as two tilted, offset cards. */
+@media (max-width: 600px) {
+  .benefit-01-chats { gap: 14px; }
   .benefit-01-chats .b01-client,
   .benefit-01-chats .b01-owner { transform: none; margin-top: 0; }
 }

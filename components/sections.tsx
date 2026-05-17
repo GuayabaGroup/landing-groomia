@@ -70,13 +70,13 @@ export const Header = ({ onCta }: { onCta: () => void }) => (
 );
 
 const HeroVisual = () => (
-  <div style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center", minHeight: 620 }}>
-    <div style={{ position: "absolute", left: 0, top: 20, transform: "rotate(-5deg)", zIndex: 1 }}>
+  <div className="hero-visual-stack">
+    <div className="hv-phone hv-back">
       <PhoneFrame width={320}>
         <AppCalendarMock />
       </PhoneFrame>
     </div>
-    <div style={{ position: "relative", zIndex: 2, marginLeft: "46%", marginTop: 150, transform: "rotate(4deg)" }}>
+    <div className="hv-phone hv-front">
       <PhoneFrame width={240}>
         <ChatMock
           name="Asistente IA Groomia"
