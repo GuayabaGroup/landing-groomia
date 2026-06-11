@@ -698,12 +698,13 @@ export const Footer = ({ onCta }: { onCta: () => void }) => (
           <a href="#">Sobre nosotros</a>
           <a href="#">Blog</a>
           <a href="#">Comunidad</a>
-          <a href="#">Contacto</a>
+          <a href="mailto:guayabagroup@outlook.com">Contacto</a>
         </div>
         <div>
           <h4>Legales</h4>
           <a href="#">Términos</a>
-          <a href="#">Privacidad</a>
+          <a href="https://groomia.app/privacy/groomia" target="_blank" rel="noopener noreferrer">Privacidad</a>
+          <a href="https://groomia.app/delete-account/groomia" target="_blank" rel="noopener noreferrer">Eliminar cuenta</a>
           <a href="#">Cookies</a>
         </div>
       </div>
